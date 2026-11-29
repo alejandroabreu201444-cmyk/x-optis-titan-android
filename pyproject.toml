@@ -1,7 +1,7 @@
 [project]
 name = "x-optis-titan"
 version = "2.5.0"
-dependencies = ["flet", "psutil"]
+dependencies = ["flet"]
 
 [tool.flet.android.permission]
 "android.permission.SYSTEM_ALERT_WINDOW" = true
