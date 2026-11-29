@@ -1,0 +1,31 @@
+name: Compilar APK Android
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.9'
+          channel: 'stable'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Instalar Flet y Compilar APK
+        run: |
+          pip install flet flet-cli psutil
+          flet build apk . --android-permissions android.permission.SYSTEM_ALERT_WINDOW
+      - name: Subir APK listo
+        uses: actions/upload-artifact@v4
+        with:
+          name: X-OPTIS-TITAN-ANDROID
+          path: build/apk/*.apk
