@@ -16,9 +16,14 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
       - name: Instalar Flet y Compilar APK
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
         run: |
+          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses || true
           pip install flet flet-cli psutil
           yes | flet build apk . --android-permissions android.permission.SYSTEM_ALERT_WINDOW
       - name: Subir APK listo
