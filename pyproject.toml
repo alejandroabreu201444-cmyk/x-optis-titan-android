@@ -1,0 +1,4 @@
+[project] 
+name = "x-optis-titan" 
+version = "2.5.0" 
+dependencies = ["flet", "psutil"] 
