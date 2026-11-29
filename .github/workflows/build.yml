@@ -10,6 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Compilar APK con Flet Oficial
+        id: build
         uses: flet-dev/flet-build-action@v1
         with:
           target: apk
@@ -19,4 +20,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: X-OPTIS-TITAN-ANDROID
-          path: build/apk/*.apk
+          path: ${{ steps.build.outputs.archive-path }}
